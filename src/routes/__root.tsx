@@ -12,6 +12,12 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { Header } from "@/components/site/Header";
+import { Footer } from "@/components/site/Footer";
+import { Particles } from "@/components/site/Particles";
+import { Loader } from "@/components/site/Loader";
+import { useReveal } from "@/components/site/Reveal";
+import { useLocation } from "@tanstack/react-router";
 
 function NotFoundComponent() {
   return (
@@ -81,11 +87,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Nexus" },
-      { name: "description", content: "Futuristic interactive website" },
+      { title: "CodeLab Academy" },
+      { name: "description", content: "CodeLab Academy — bolalar uchun dasturlash va sun'iy intellekt akademiyasi" },
       { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Nexus" },
-      { property: "og:description", content: "Futuristic interactive website" },
+      { property: "og:title", content: "CodeLab Academy" },
+      { property: "og:description", content: "CodeLab Academy — bolalar uchun dasturlash va sun'iy intellekt akademiyasi" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },
@@ -108,7 +114,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="uz">
       <head>
         <HeadContent />
       </head>
@@ -122,11 +128,19 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const { pathname } = useLocation();
+  useReveal();
 
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <Loader />
+      <Particles />
+      <Header />
+      <main key={pathname} className="page-enter min-h-screen">
+        <Outlet />
+      </main>
+      <Footer />
     </QueryClientProvider>
   );
 }
